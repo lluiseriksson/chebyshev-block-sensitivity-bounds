@@ -1,0 +1,20 @@
+import ChebyshevBlockSensitivity
+
+#print axioms ChebyshevBlockSensitivity.chebT_length_le
+#print axioms ChebyshevBlockSensitivity.chebT_eval_one
+#print axioms ChebyshevBlockSensitivity.chebT_eval_neg_one
+#print axioms ChebyshevBlockSensitivity.chebEvalScaled_eq_rotCos
+#print axioms ChebyshevBlockSensitivity.half_split_zero_count_ge
+#print axioms ChebyshevBlockSensitivity.base_deg1_le_1
+#print axioms ChebyshevBlockSensitivity.base_deg2_le_3
+#print axioms ChebyshevBlockSensitivity.base_deg3_le_6
+#print axioms ChebyshevBlockSensitivity.base_approx_one_third_deg1_le_3
+#print axioms ChebyshevBlockSensitivity.inv_sqrt_convex_bound
+#print axioms ChebyshevBlockSensitivity.three_factor_bernoulli
+#print axioms ChebyshevBlockSensitivity.c_star_strictly_beats_wellens_and_proskurin
+#print axioms ChebyshevBlockSensitivity.c_approx_one_third_strictly_beats_proskurin
+#print axioms ChebyshevBlockSensitivity.f1_excess_lt_one_all_d_ge_4
+#print axioms ChebyshevBlockSensitivity.f2_margin_pos_all_d_ge_4
+#print axioms ChebyshevBlockSensitivity.f1_approx13_lt_two_all_d_ge_2
+#print axioms ChebyshevBlockSensitivity.f2_approx13_lt_bound_all_d_ge_3
+#print axioms ChebyshevBlockSensitivity.f2_approx13_d2_ok

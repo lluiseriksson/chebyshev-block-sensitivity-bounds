@@ -1,0 +1,37 @@
+name: Formal Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-python-exact-q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST-audited zero-float exact-Q verifier and pytest
+        run: |
+          python3 verify_m10_zero_float.py
+          pytest -v test_m10_verify.py
+
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile ChebyshevBlockSensitivity.lean with -DwarningAsError=true and audit axioms
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o ChebyshevBlockSensitivity.olean ChebyshevBlockSensitivity.lean
+          LEAN_PATH=. lean AuditAxioms.lean | tee axioms.log
+          ! grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.log
